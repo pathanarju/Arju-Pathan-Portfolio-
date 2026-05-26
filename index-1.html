@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Arju Pathan — Graphic Designer & Web Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #17171f;
+    --border: rgba(255,255,255,0.07);
+    --accent: #c8f04a;
+    --accent2: #7b5ea7;
+    --text: #f0eff4;
+    --muted: #7e7d8c;
+    --card-bg: #13131a;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 4vw;
+    background: rgba(10,10,15,0.82);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.15rem;
+    color: var(--text); text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.875rem; font-weight: 500;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    background: var(--accent); color: #0a0a0f;
+    padding: .45rem 1.1rem; border-radius: 6px;
+    font-size: .85rem; font-weight: 700;
+    text-decoration: none; transition: opacity .2s;
+    font-family: 'Syne', sans-serif;
+  }
+  .nav-cta:hover { opacity: .85; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    align-items: center;
+    gap: 4rem;
+    padding: 8rem 4vw 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 70% 50%, rgba(123,94,167,0.13) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 20% 80%, rgba(200,240,74,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: rgba(200,240,74,0.1); border: 1px solid rgba(200,240,74,0.25);
+    color: var(--accent); border-radius: 100px;
+    padding: .3rem .85rem; font-size: .78rem; font-weight: 600;
+    margin-bottom: 1.5rem; letter-spacing: .04em;
+  }
+  .hero-badge::before { content: '●'; font-size: .5rem; animation: blink 1.4s ease-in-out infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 800; line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.4rem;
+  }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .hero-sub {
+    color: var(--muted); font-size: 1.05rem; font-weight: 300;
+    max-width: 480px; margin-bottom: 2rem; line-height: 1.7;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent); color: #0a0a0f;
+    padding: .7rem 1.6rem; border-radius: 8px;
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: .9rem;
+    text-decoration: none; transition: all .2s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,240,74,0.25); }
+  .btn-ghost {
+    border: 1px solid var(--border); color: var(--text);
+    padding: .7rem 1.6rem; border-radius: 8px;
+    font-family: 'Syne', sans-serif; font-weight: 600; font-size: .9rem;
+    text-decoration: none; transition: all .2s;
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.04); }
+  .hero-image {
+    position: relative; display: flex; justify-content: center; align-items: center;
+  }
+  .hero-image img {
+    width: 340px; height: 400px; object-fit: cover;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    position: relative; z-index: 1;
+    filter: grayscale(15%);
+  }
+  .hero-image::before {
+    content: '';
+    position: absolute; inset: -10px;
+    background: linear-gradient(135deg, rgba(200,240,74,0.15), rgba(123,94,167,0.15));
+    border-radius: 28px; filter: blur(20px);
+  }
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 2.5rem; padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .stat-val {
+    font-family: 'Syne', sans-serif; font-size: 1.8rem;
+    font-weight: 800; color: var(--accent);
+  }
+  .stat-label { font-size: .78rem; color: var(--muted); margin-top: .1rem; }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 6rem 4vw; }
+  .section-tag {
+    font-size: .75rem; letter-spacing: .12em; color: var(--accent);
+    font-weight: 700; text-transform: uppercase; margin-bottom: .75rem;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 800; letter-spacing: -0.03em;
+    line-height: 1.15; margin-bottom: 1rem;
+  }
+  .section-title em { font-style: italic; color: var(--accent); }
+  .section-sub { color: var(--muted); max-width: 540px; font-size: 1rem; line-height: 1.7; }
+
+  /* ─── SKILLS ─── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.25rem; margin-top: 3rem;
+  }
+  .skill-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.5rem;
+    transition: border-color .2s, transform .2s;
+  }
+  .skill-card:hover { border-color: rgba(200,240,74,0.3); transform: translateY(-3px); }
+  .skill-icon { font-size: 1.6rem; margin-bottom: .75rem; }
+  .skill-name {
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: .95rem;
+    margin-bottom: .6rem;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .75rem; }
+  .tag {
+    background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+    color: var(--muted); font-size: .72rem; padding: .2rem .6rem;
+    border-radius: 100px;
+  }
+
+  /* ─── EXPERIENCE ─── */
+  .exp-list { margin-top: 3rem; display: flex; flex-direction: column; gap: 0; }
+  .exp-item {
+    display: grid; grid-template-columns: 200px 1fr;
+    gap: 2rem; padding: 2.5rem 0;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+  .exp-item:first-child { padding-top: 0; }
+  .exp-date { color: var(--muted); font-size: .83rem; font-weight: 500; padding-top: .25rem; }
+  .exp-company {
+    font-size: .8rem; color: var(--accent2);
+    font-weight: 600; margin-top: .2rem;
+  }
+  .exp-title {
+    font-family: 'Syne', sans-serif; font-size: 1.15rem;
+    font-weight: 700; margin-bottom: .5rem;
+  }
+  .exp-location { font-size: .78rem; color: var(--muted); margin-bottom: .85rem; }
+  .exp-bullets { padding-left: 1.1rem; }
+  .exp-bullets li {
+    color: #a9a8b8; font-size: .9rem; margin-bottom: .45rem;
+    line-height: 1.6;
+  }
+  .exp-badge {
+    display: inline-block;
+    background: rgba(200,240,74,0.1); border: 1px solid rgba(200,240,74,0.2);
+    color: var(--accent); font-size: .7rem; font-weight: 700;
+    padding: .15rem .6rem; border-radius: 4px; margin-left: .6rem;
+    vertical-align: middle; letter-spacing: .04em;
+  }
+
+  /* ─── GRAPHIC DESIGN ─── */
+  #design { background: var(--surface); }
+  .design-intro { margin-bottom: 3rem; }
+  .brands-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+  .brand-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden;
+    transition: border-color .25s, transform .25s;
+    text-decoration: none; color: inherit;
+    display: block;
+  }
+  .brand-card:hover { border-color: rgba(200,240,74,0.35); transform: translateY(-4px); }
+  .brand-header {
+    padding: 1.5rem 1.5rem 1rem;
+    display: flex; align-items: flex-start; gap: 1rem;
+  }
+  .brand-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; flex-shrink: 0;
+  }
+  .brand-name {
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem;
+    margin-bottom: .2rem;
+  }
+  .brand-handle { color: var(--muted); font-size: .8rem; }
+  .brand-body { padding: 0 1.5rem 1.5rem; }
+  .brand-desc { color: #a9a8b8; font-size: .875rem; line-height: 1.65; margin-bottom: 1rem; }
+  .brand-platforms { display: flex; gap: .5rem; flex-wrap: wrap; }
+  .platform-chip {
+    display: inline-flex; align-items: center; gap: .3rem;
+    background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+    color: var(--muted); font-size: .72rem; padding: .2rem .65rem;
+    border-radius: 100px;
+  }
+  .platform-chip svg { width: 12px; height: 12px; }
+  .brand-link-row {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: .8rem; color: var(--muted);
+  }
+  .brand-link-row span { color: var(--accent); font-weight: 600; }
+
+  /* ─── PROJECTS ─── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .project-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden;
+    transition: border-color .2s, transform .2s;
+  }
+  .project-card:hover { border-color: rgba(200,240,74,0.3); transform: translateY(-3px); }
+  .project-img {
+    width: 100%; height: 180px; object-fit: cover;
+    display: block;
+  }
+  .project-body { padding: 1.25rem; }
+  .project-stack { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: .75rem; }
+  .stack-tag {
+    background: rgba(123,94,167,0.15); border: 1px solid rgba(123,94,167,0.25);
+    color: #b89fd4; font-size: .7rem; padding: .15rem .55rem; border-radius: 4px;
+  }
+  .project-title {
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: .95rem;
+    margin-bottom: .5rem;
+  }
+  .project-desc { color: var(--muted); font-size: .83rem; line-height: 1.6; }
+
+  /* ─── EDUCATION ─── */
+  .edu-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.25rem; margin-top: 3rem;
+  }
+  .edu-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.5rem;
+    transition: border-color .2s;
+  }
+  .edu-card:hover { border-color: rgba(200,240,74,0.25); }
+  .edu-year { color: var(--accent); font-size: .75rem; font-weight: 700; letter-spacing: .08em; margin-bottom: .5rem; }
+  .edu-degree { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: .3rem; }
+  .edu-school { color: var(--muted); font-size: .83rem; margin-bottom: .75rem; }
+  .edu-score {
+    background: rgba(200,240,74,0.08); border: 1px solid rgba(200,240,74,0.15);
+    display: inline-block; padding: .2rem .65rem; border-radius: 6px;
+    color: var(--accent); font-size: .78rem; font-weight: 700;
+  }
+  .extras { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 1.25rem; }
+  .extra-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.25rem;
+  }
+  .extra-label { font-family: 'Syne', sans-serif; font-size: .8rem; font-weight: 700; margin-bottom: .75rem; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+  .extra-items { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .extra-item { font-size: .82rem; color: var(--text); }
+
+  /* ─── CONTACT ─── */
+  #contact { background: var(--surface); }
+  .contact-inner {
+    max-width: 600px;
+  }
+  .contact-links { display: flex; flex-direction: column; gap: .85rem; margin-top: 2.5rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.25rem; border-radius: 12px;
+    background: var(--card-bg); border: 1px solid var(--border);
+    text-decoration: none; color: var(--text);
+    transition: border-color .2s, transform .2s;
+    font-size: .9rem;
+  }
+  .contact-link:hover { border-color: rgba(200,240,74,0.3); transform: translateX(4px); }
+  .contact-link .ico { font-size: 1.2rem; width: 36px; text-align: center; }
+  .contact-link .detail { font-size: .78rem; color: var(--muted); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    text-align: center; padding: 2rem 4vw;
+    border-top: 1px solid var(--border);
+    color: var(--muted); font-size: .82rem;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; padding-top: 7rem; }
+    .hero-image { display: none; }
+    .exp-item { grid-template-columns: 1fr; gap: .25rem; }
+    .extras { grid-template-columns: 1fr; }
+    nav .nav-links { display: none; }
+  }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Arju<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#design">Design Work</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:pathanarju5@gmail.com" class="nav-cta">Connect</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Open to Work</div>
+    <h1>Arju is crafting<br /><em>digital experiences</em><br />that connect & convert</h1>
+    <p class="hero-sub">Graphic Designer, SEO Enthusiast & Web Developer based in Kapadwanj, Gujarat. I blend visual storytelling with data-driven marketing and clean web development to build brands that resonate.</p>
+    <div class="hero-actions">
+      <a href="mailto:pathanarju5@gmail.com" class="btn-primary">Email Me</a>
+      <a href="#experience" class="btn-ghost">View Experience</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-val">3+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div>
+        <div class="stat-val">5+</div>
+        <div class="stat-label">Brands Managed</div>
+      </div>
+      <div>
+        <div class="stat-val">8.0</div>
+        <div class="stat-label">BCA CGPA</div>
+      </div>
+      <div>
+        <div class="stat-val">3</div>
+        <div class="stat-label">Languages</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-image">
+    <img src="https://arjupathan.wasmer.app/IMG-20260429-WA0012.jpg" alt="Arju Pathan" />
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="reveal">
+    <div class="section-tag">What I Do</div>
+    <h2 class="section-title">Core <em>Competencies</em></h2>
+    <p class="section-sub">A versatile skill set spanning creative design, digital marketing, technical SEO, and full-stack web development.</p>
+  </div>
+  <div class="skills-grid reveal">
+    <div class="skill-card">
+      <div class="skill-icon">📈</div>
+      <div class="skill-name">SEO & Analytics</div>
+      <p style="color:var(--muted);font-size:.85rem;line-height:1.6">Driving organic growth through data-driven keyword research and technical optimization strategies.</p>
+      <div class="skill-tags">
+        <span class="tag">Keyword Research</span><span class="tag">Competitor Analysis</span><span class="tag">Technical SEO</span><span class="tag">Data Analytics</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🎨</div>
+      <div class="skill-name">Graphic Design</div>
+      <p style="color:var(--muted);font-size:.85rem;line-height:1.6">Creating compelling visual identities, social media assets, and brand communication materials.</p>
+      <div class="skill-tags">
+        <span class="tag">Canva</span><span class="tag">CapCut</span><span class="tag">VN Editor</span><span class="tag">Brand Design</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📱</div>
+      <div class="skill-name">Social Media Marketing</div>
+      <p style="color:var(--muted);font-size:.85rem;line-height:1.6">Building brand presence with compelling content strategies and visual storytelling across platforms.</p>
+      <div class="skill-tags">
+        <span class="tag">Instagram</span><span class="tag">Facebook</span><span class="tag">LinkedIn</span><span class="tag">YouTube</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">💻</div>
+      <div class="skill-name">Web Development</div>
+      <p style="color:var(--muted);font-size:.85rem;line-height:1.6">Building responsive, user-centric websites using modern front-end and back-end technologies.</p>
+      <div class="skill-tags">
+        <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">PHP</span><span class="tag">MySQL</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">💡</div>
+      <div class="skill-name">Paid Advertising</div>
+      <p style="color:var(--muted);font-size:.85rem;line-height:1.6">Managing high-ROI paid campaigns across Meta and Google Ads for corporate clients.</p>
+      <div class="skill-tags">
+        <span class="tag">Meta Ads</span><span class="tag">Google Ads</span><span class="tag">Lead Gen</span><span class="tag">ROI Tracking</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">⚙️</div>
+      <div class="skill-name">Operational Excellence</div>
+      <p style="color:var(--muted);font-size:.85rem;line-height:1.6">Optimizing workflows, processing data with precision, and leading cross-functional teams.</p>
+      <div class="skill-tags">
+        <span class="tag">MS Excel</span><span class="tag">SQL</span><span class="tag">Team Leadership</span><span class="tag">Data Processing</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" style="background:var(--surface)">
+  <div class="reveal">
+    <div class="section-tag">My Journey</div>
+    <h2 class="section-title">Professional <em>Experience</em></h2>
+    <p class="section-sub">From processing critical data at a global tech giant to designing brands and leading digital teams — every role has sharpened my ability to deliver under pressure.</p>
+  </div>
+  <div class="exp-list reveal">
+
+    <div class="exp-item">
+      <div>
+        <div class="exp-date">April 2026 – Present</div>
+        <div class="exp-company">Akul Dravin Digitify Solutions</div>
+        <div style="margin-top:.5rem;color:var(--muted);font-size:.77rem">📍 Sector-5, Noida</div>
+      </div>
+      <div>
+        <div class="exp-title">Graphics Designer & Social Media Performance Executive <span class="exp-badge">Current</span></div>
+        <div class="exp-location">Full-Time · On-site</div>
+        <ul class="exp-bullets">
+          <li>Develop and execute comprehensive end-to-end social media strategies across Instagram, Facebook, LinkedIn, YouTube, and emerging channels.</li>
+          <li>Manage high-value corporate client accounts, focusing on performance-driven growth, brand authority, and digital customer acquisition.</li>
+          <li>Provide direct leadership and mentorship to a multi-disciplinary professional team of 10–25 members, ensuring flawless operational excellence.</li>
+          <li>Oversee full content lifecycles — content planning, precise scheduling, and strategic multi-channel distribution optimization.</li>
+          <li>Drive strategic management of paid advertising campaigns (Meta Ads & Google Ads) to ensure maximum ROI and high-quality lead generation.</li>
+          <li>Deliver granular, data-backed performance analytics and international market scaling reports directly to key corporate stakeholders.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div>
+        <div class="exp-date">Dec 2025 – March 2026</div>
+        <div class="exp-company">Freelance</div>
+        <div style="margin-top:.5rem;color:var(--muted);font-size:.77rem">📍 Kapadwanj, Gujarat</div>
+      </div>
+      <div>
+        <div class="exp-title">Graphic Designer & Front-End Developer</div>
+        <div class="exp-location">Freelance · Remote</div>
+        <ul class="exp-bullets">
+          <li>Designed and engineered modern, responsive websites utilizing HTML5, CSS3, JavaScript, and Bootstrap frameworks.</li>
+          <li>Spearheaded graphic design portfolios and managed social media strategy execution for luxury brand clients, including Dravin Luxe Perfumery.</li>
+          <li>Successfully delivered bespoke client applications including a customized painter portfolio web application, a gym/gymnastics training platform, and cohesive brand assets.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div>
+        <div class="exp-date">Sep 2023 – Nov 2025</div>
+        <div class="exp-company">Tata Consultancy Services (TCS)</div>
+        <div style="margin-top:.5rem;color:var(--muted);font-size:.77rem">📍 Gandhinagar, Gujarat</div>
+      </div>
+      <div>
+        <div class="exp-title">Information Processing Specialist</div>
+        <div class="exp-location">Full-Time · On-site</div>
+        <ul class="exp-bullets">
+          <li>Managed highly critical data processing workflows with flawless precision, ensuring strict adherence to organizational compliance metrics.</li>
+          <li>Applied rigorous data analysis methodologies to support complex enterprise workflows, successfully translating raw data variables into executable business insights.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div>
+        <div class="exp-date">2023 · Internship</div>
+        <div class="exp-company">Sourabh Web Solutions</div>
+        <div style="margin-top:.5rem;color:var(--muted);font-size:.77rem">📍 Gujarat</div>
+      </div>
+      <div>
+        <div class="exp-title">Academic Intern – Digital Complaint Monitoring System</div>
+        <div class="exp-location">Internship</div>
+        <ul class="exp-bullets">
+          <li>Developed a web-based automated platform from scratch utilizing PHP 8.0 and MySQL 8.2.0 architectures, mastering database management and user-centric architecture design.</li>
+          <li>Optimized internal system tracking efficiency, demonstrating an advanced ability to identify system architecture bottlenecks and implement remediation patches.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div>
+        <div class="exp-date">2022</div>
+        <div class="exp-company">Freelance</div>
+        <div style="margin-top:.5rem;color:var(--muted);font-size:.77rem">📍 Kapadwanj, Gujarat</div>
+      </div>
+      <div>
+        <div class="exp-title">Freelance Web Developer</div>
+        <div class="exp-location">Freelance</div>
+        <ul class="exp-bullets">
+          <li>Architected tailored client websites using foundational web stacks (HTML, CSS, JS) and Bootstrap, achieving seamless cross-device layout rendering.</li>
+          <li>Maintained accountability for end-to-end project lifecycles, ensuring proactive stakeholder communication and delivery of bespoke digital assets for enterprises like TechBuild IT Solution.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- GRAPHIC DESIGN WORK -->
+<section id="design">
+  <div class="reveal design-intro">
+    <div class="section-tag">Creative Portfolio</div>
+    <h2 class="section-title">Graphic Design <em>Work Samples</em></h2>
+    <p class="section-sub">Managing visual identity, content strategy, and social media presence across multiple corporate and luxury brand profiles — Instagram, Facebook & LinkedIn.</p>
+  </div>
+  <div class="brands-grid reveal">
+
+    <a class="brand-card" href="https://www.instagram.com/addigitifysolution?igsh=czQ5dG94ZjEyZnFu" target="_blank" rel="noopener">
+      <div class="brand-header">
+        <div class="brand-icon" style="background:linear-gradient(135deg,#405de6,#5851db,#833ab4,#c13584,#e1306c)">📊</div>
+        <div>
+          <div class="brand-name">Akul Dravin Digitify Solutions</div>
+          <div class="brand-handle">@addigitifysolution</div>
+        </div>
+      </div>
+      <div class="brand-body">
+        <p class="brand-desc">Full-service digital marketing agency — managing brand identity, campaign creatives, and performance content for corporate clients. Comprehensive social media design & strategy execution.</p>
+        <div class="brand-platforms">
+          <span class="platform-chip">📸 Instagram</span>
+          <span class="platform-chip">👤 Facebook</span>
+          <span class="platform-chip">💼 LinkedIn</span>
+        </div>
+      </div>
+      <div class="brand-link-row">
+        View Instagram Profile <span>→</span>
+      </div>
+    </a>
+
+    <a class="brand-card" href="https://www.instagram.com/dravinluxe?igsh=MXZnYXJudThyMW1neg==" target="_blank" rel="noopener">
+      <div class="brand-header">
+        <div class="brand-icon" style="background:linear-gradient(135deg,#b8860b,#daa520,#f0c040)">🌹</div>
+        <div>
+          <div class="brand-name">Dravin Luxe – Rare Fragrance</div>
+          <div class="brand-handle">@dravinluxe</div>
+        </div>
+      </div>
+      <div class="brand-body">
+        <p class="brand-desc">Luxury perfumery brand with a focus on rare and artisanal fragrances. Handled full visual identity, premium editorial content, and aspirational social media storytelling.</p>
+        <div class="brand-platforms">
+          <span class="platform-chip">📸 Instagram</span>
+          <span class="platform-chip">👤 Facebook</span>
+          <span class="platform-chip">💼 LinkedIn</span>
+        </div>
+      </div>
+      <div class="brand-link-row">
+        View Instagram Profile <span>→</span>
+      </div>
+    </a>
+
+    <a class="brand-card" href="https://www.instagram.com/akuldravinhrms?igsh=N3RjNzFzcHQzNDVx" target="_blank" rel="noopener">
+      <div class="brand-header">
+        <div class="brand-icon" style="background:linear-gradient(135deg,#0072ff,#00c6ff)">🏢</div>
+        <div>
+          <div class="brand-name">Akul Dravin HRMS</div>
+          <div class="brand-handle">@akuldravinhrms</div>
+        </div>
+      </div>
+      <div class="brand-body">
+        <p class="brand-desc">HR management software product brand. Responsible for professional product visuals, feature announcement graphics, and B2B-focused social media content strategy.</p>
+        <div class="brand-platforms">
+          <span class="platform-chip">📸 Instagram</span>
+          <span class="platform-chip">👤 Facebook</span>
+          <span class="platform-chip">💼 LinkedIn</span>
+        </div>
+      </div>
+      <div class="brand-link-row">
+        View Instagram Profile <span>→</span>
+      </div>
+    </a>
+
+    <a class="brand-card" href="https://www.instagram.com/brandexanpvr?igsh=Y3BreDR2ZWJxcno4" target="_blank" rel="noopener">
+      <div class="brand-header">
+        <div class="brand-icon" style="background:linear-gradient(135deg,#ff416c,#ff4b2b)">🎬</div>
+        <div>
+          <div class="brand-name">Brandexan PVR</div>
+          <div class="brand-handle">@brandexanpvr</div>
+        </div>
+      </div>
+      <div class="brand-body">
+        <p class="brand-desc">Entertainment and media brand management. Crafted dynamic visual content, event promotions, and audience-first creative assets for maximum engagement and reach.</p>
+        <div class="brand-platforms">
+          <span class="platform-chip">📸 Instagram</span>
+          <span class="platform-chip">👤 Facebook</span>
+          <span class="platform-chip">💼 LinkedIn</span>
+        </div>
+      </div>
+      <div class="brand-link-row">
+        View Instagram Profile <span>→</span>
+      </div>
+    </a>
+
+    <a class="brand-card" href="https://www.instagram.com/neurodravin?igsh=ZWNhY3FibDRsMjhx" target="_blank" rel="noopener">
+      <div class="brand-header">
+        <div class="brand-icon" style="background:linear-gradient(135deg,#11998e,#38ef7d)">🧠</div>
+        <div>
+          <div class="brand-name">NeuroDravin</div>
+          <div class="brand-handle">@neurodravin</div>
+        </div>
+      </div>
+      <div class="brand-body">
+        <p class="brand-desc">Neuro-tech or cognitive performance brand — handling cutting-edge visual design, thought leadership content, and multi-platform digital growth strategy.</p>
+        <div class="brand-platforms">
+          <span class="platform-chip">📸 Instagram</span>
+          <span class="platform-chip">👤 Facebook</span>
+          <span class="platform-chip">💼 LinkedIn</span>
+        </div>
+      </div>
+      <div class="brand-link-row">
+        View Instagram Profile <span>→</span>
+      </div>
+    </a>
+
+    <!-- Summary card -->
+    <div class="brand-card" style="cursor:default">
+      <div class="brand-header">
+        <div class="brand-icon" style="background:rgba(200,240,74,0.12);border:1px solid rgba(200,240,74,0.2)">🌐</div>
+        <div>
+          <div class="brand-name">Multi-Platform Management</div>
+          <div class="brand-handle">All brands · Full-stack social</div>
+        </div>
+      </div>
+      <div class="brand-body">
+        <p class="brand-desc">Managing all the above brands across their full digital presence — including Instagram content, Facebook page management, and LinkedIn company profiles.</p>
+        <div class="brand-platforms" style="flex-direction:column;gap:.6rem">
+          <div style="display:flex;align-items:center;gap:.5rem;font-size:.82rem;color:var(--muted)"><span style="font-size:1rem">📸</span> Instagram Handler — Content, Reels, Stories</div>
+          <div style="display:flex;align-items:center;gap:.5rem;font-size:.82rem;color:var(--muted)"><span style="font-size:1rem">👤</span> Facebook Handler — Pages, Posts, Ads</div>
+          <div style="display:flex;align-items:center;gap:.5rem;font-size:.82rem;color:var(--muted)"><span style="font-size:1rem">💼</span> LinkedIn Handler — Company Pages, Articles</div>
+        </div>
+      </div>
+      <div class="brand-link-row" style="color:var(--accent);font-weight:600">
+        5 Active Brand Profiles
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="reveal">
+    <div class="section-tag">Portfolio</div>
+    <h2 class="section-title">Featured <em>Projects</em></h2>
+    <p class="section-sub">Hands-on development projects spanning web applications, business tools, and client-facing platforms.</p>
+  </div>
+  <div class="projects-grid reveal">
+    <div class="project-card">
+      <img src="https://arjupathan.wasmer.app/IMG_20260429_180640.jpg" alt="Billing System Dashboard" class="project-img" />
+      <div class="project-body">
+        <div class="project-stack"><span class="stack-tag">PHP</span><span class="stack-tag">MySQL</span></div>
+        <div class="project-title">Digital Complaint Monitoring System</div>
+        <p class="project-desc">Web-based complaint tracking platform built with PHP 8.0 and MySQL 8.2.0 for streamlined issue resolution and operational visibility.</p>
+      </div>
+    </div>
+    <div class="project-card">
+      <img src="https://arjupathan.wasmer.app/IMG_20260429_180529.jpg" alt="TechBuild Website" class="project-img" />
+      <div class="project-body">
+        <div class="project-stack"><span class="stack-tag">HTML</span><span class="stack-tag">CSS</span><span class="stack-tag">JavaScript</span><span class="stack-tag">Bootstrap</span></div>
+        <div class="project-title">Responsive Business Website</div>
+        <p class="project-desc">Designed and delivered a fully responsive website for TechBuild IT Solution with clean UI, cross-device compatibility, and optimized assets.</p>
+      </div>
+    </div>
+    <div class="project-card">
+      <img src="https://arjupathan.wasmer.app/IMG_20260429_180608.jpg" alt="Painter Portfolio" class="project-img" />
+      <div class="project-body">
+        <div class="project-stack"><span class="stack-tag">HTML</span><span class="stack-tag">CSS</span><span class="stack-tag">JavaScript</span></div>
+        <div class="project-title">Painter Portfolio Website</div>
+        <p class="project-desc">A visually rich personal portfolio site for an artist client, showcasing their work with elegant galleries and custom visual storytelling.</p>
+      </div>
+    </div>
+    <div class="project-card">
+      <img src="https://arjupathan.wasmer.app/IMG_20260429_180506.jpg" alt="Dream Destination" class="project-img" />
+      <div class="project-body">
+        <div class="project-stack"><span class="stack-tag">HTML</span><span class="stack-tag">CSS</span><span class="stack-tag">JavaScript</span></div>
+        <div class="project-title">Dream Destination</div>
+        <p class="project-desc">A front-end website for an abroad education consultancy, featuring a professional layout, services overview, and compelling call-to-action sections.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" style="background:var(--surface)">
+  <div class="reveal">
+    <div class="section-tag">Academic Background</div>
+    <h2 class="section-title"><em>Education</em></h2>
+  </div>
+  <div class="edu-grid reveal">
+    <div class="edu-card">
+      <div class="edu-year">2023 · GRADUATION</div>
+      <div class="edu-degree">Bachelor of Computer Application</div>
+      <div class="edu-school">Dharmsinh Desai University, Nadiad</div>
+      <span class="edu-score">CGPA: 8.0 / 10.0</span>
+    </div>
+    <div class="edu-card">
+      <div class="edu-year">2020 · HSC</div>
+      <div class="edu-degree">Higher Secondary Certificate</div>
+      <div class="edu-school">Sheth M.P. Municipal High School</div>
+      <span class="edu-score">82.04%</span>
+    </div>
+    <div class="edu-card">
+      <div class="edu-year">2018 · SSC</div>
+      <div class="edu-degree">Secondary School Certificate</div>
+      <div class="edu-school">Sheth M.P. Municipal High School</div>
+      <span class="edu-score">74.00%</span>
+    </div>
+  </div>
+  <div class="extras reveal">
+    <div class="extra-card">
+      <div class="extra-label">Languages</div>
+      <div class="extra-items">
+        <span class="extra-item">🇮🇳 Gujarati</span>
+        <span class="extra-item">🇮🇳 Hindi</span>
+        <span class="extra-item">🇬🇧 English</span>
+      </div>
+    </div>
+    <div class="extra-card">
+      <div class="extra-label">Interests</div>
+      <div class="extra-items">
+        <span class="extra-item">📱 Digital Trends</span>
+        <span class="extra-item">📖 Reading</span>
+        <span class="extra-item">✍️ Content Creation</span>
+        <span class="extra-item">🤝 Networking</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner reveal">
+    <div class="section-tag">Get In Touch</div>
+    <h2 class="section-title">Let's build something <em>meaningful together</em></h2>
+    <p class="section-sub">Available for freelance projects, full-time roles, and brand collaborations.</p>
+    <div class="contact-links">
+      <a href="mailto:pathanarju5@gmail.com" class="contact-link">
+        <span class="ico">✉️</span>
+        <div>
+          <div>pathanarju5@gmail.com</div>
+          <div class="detail">Email — best way to reach me</div>
+        </div>
+      </a>
+      <a href="tel:+918200079074" class="contact-link">
+        <span class="ico">📞</span>
+        <div>
+          <div>+91 8200079074</div>
+          <div class="detail">Phone / WhatsApp</div>
+        </div>
+      </a>
+      <a href="https://www.instagram.com/addigitifysolution?igsh=czQ5dG94ZjEyZnFu" target="_blank" rel="noopener" class="contact-link">
+        <span class="ico">📸</span>
+        <div>
+          <div>Instagram — Design Work</div>
+          <div class="detail">@addigitifysolution · @dravinluxe · and more</div>
+        </div>
+      </a>
+      <div class="contact-link" style="cursor:default">
+        <span class="ico">📍</span>
+        <div>
+          <div>Kapadwanj, Gujarat</div>
+          <div class="detail">India · Open to remote & relocation</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Arju Pathan · Graphic Designer & Web Developer · © 2026 · Kapadwanj, Gujarat · <a href="mailto:pathanarju5@gmail.com" style="color:var(--accent);text-decoration:none">pathanarju5@gmail.com</a></p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
